@@ -1,68 +1,64 @@
 # Портфолио — Юрий Юрьев
 
-Одностраничный сайт-портфолио инженера-программиста Юрия Юрьева: разработка сайтов, Telegram/MAX-ботов, CRM и веб-приложений, приложений для Windows и Android, инженерного ПО (ЦОС, ПЛИС, Engee).
+Одностраничный сайт-портфолио инженера-программиста Юрия Юрьева: сайты, Telegram/MAX-боты, CRM, веб-приложения, Windows/Android-утилиты и инженерное ПО (ЦОС, ПЛИС, Engee).
 
-- Живая страница: `http://127.0.0.1:4173/` после запуска локального сервера.
-- Стиль: тёмный неон + градиенты, glassmorphism, адаптив, анимации при скролле.
-- Контакты: Telegram `@Uran523523`, email `psihologgg@mail.ru`, телефон `+7 (996) 443-75-52`, HH, Engee.
+Новая версия собрана на React + TypeScript + Vite + Tailwind CSS. Исходники лежат в репозитории, production-сборка собирается в `dist/`.
 
-## Структура проекта
-
-- `index.html` — разметка всех секций: Hero, Обо мне, Услуги, Стек, Проекты, Контакты, footer и модальное окно проекта.
-- `assets/css/style.css` — стили, дизайн-токены, адаптив, анимации, reduced motion.
-- `assets/js/projects.js` — данные проектов в глобальной переменной `window.PROJECTS` (10 объектов).
-- `assets/js/main.js` — рендер проектов, фильтры, карусель, модалка + hash-routing, анимации, меню, копирование email.
-- `assets/img/projects/*.jpg` — локальные обложки проектов (инженерные работы Engee + тематические иллюстрации).
-- `tools/serve.cjs` — простой статический HTTP-сервер для локальной проверки.
-- `package.json` — команды `npm start` / `npm run serve`.
-- `contract.json` — контракт файлов, ID и владельцев.
-- `gate.json` — конфиг проверок Tier 0 / Tier 1.
-- `task.md` — исходное техническое задание и полный контент страницы.
-
-## Как запустить
+## Быстрый старт
 
 ```powershell
-Set-Location C:\Users\523ur\Documents\MyProjects\MeWeb
-npm start
+npm install
+npm run dev
 ```
 
-Открыть в браузере: `http://127.0.0.1:4173/`.
+Сайт откроется на `http://localhost:3000`.
 
-## Проверки
+Production-сборка и локальный предпросмотр:
 
 ```powershell
-node --check assets/js/projects.js
-node --check assets/js/main.js
-node "C:\Users\523ur\Documents\MyProjects\Skills\dual-chat-dev\scripts\chat-dev.cjs" gate --project . --config gate.json --json
+npm run build
+npm run preview
 ```
 
-## Как добавлять проекты
+Проверка типов:
 
-Добавить новый объект в массив в `assets/js/projects.js`. Поля:
+```powershell
+npm run lint
+```
 
-- `id` — уникальный идентификатор проекта;
-- `title`, `subtitle` — заголовок и подпись;
-- `category` — `engineering`, `bots`, `web` или `apps`;
-- `categoryLabel` — подпись фильтра;
-- `year` — год;
-- `tags` — массив тегов;
-- `cover` — путь к изображению или `""`;
-- `link` — внешняя ссылка или `""` (кнопка «Открыть проект» скрывается);
-- `featured` — выделенный проект;
-- `description` — короткий текст карточки;
-- `details` — длинный текст модального окна.
+## Что и где
 
-Обложку положить в `assets/img/projects/` и указать путь в `cover`.
+- `index.html` — HTML-оболочка, метатеги, SEO, JSON-LD, шрифты.
+- `src/main.tsx` — точка входа React.
+- `src/App.tsx` — состояние приложения, тема, модалки, тосты, горячие клавиши.
+- `src/index.css` — Tailwind и глобальные стили, дизайн-токены, анимации.
+- `src/data/portfolio.ts` — весь контент: профиль, проекты, услуги, стек, таймлайн. Основной файл для правок текста.
+- `src/components/` — секции и UI:
+  - `Navbar.tsx`, `Hero.tsx`, `AboutAndStack.tsx`, `ProjectsShowcase.tsx`;
+  - `ProjectModal.tsx`, `ServicesSection.tsx`, `ContactSection.tsx`, `Footer.tsx`;
+  - `BusinessCard.tsx`, `QrModal.tsx`, `CommandPalette.tsx`;
+  - `AmbientBackground.tsx`, `TiltCard.tsx`.
+- `src/utils/` — буфер обмена и vCard.
+- `public/assets/projects/` — обложки и скриншоты проектов.
+- `vite.config.ts` — конфиг Vite, алиас `@`, копирование `src/assets` в сборку.
+- `package.json` — зависимости и команды.
+- `.github/workflows/checks.yml` — CI: установка зависимостей, `npm run lint`, `npm run build`.
+- `deploy/`, `scripts/`, `config/` — старое окружение публикации на телефон через Termux/nginx. Оно рассчитано на статическую версию и требует перевода на `dist/`.
 
-## Лицензии обложек
+## Как добавить или изменить проект
 
-Изображения хранятся локально в `assets/img/projects/`. Для коммерческого использования берутся только CC0 / Public Domain, кроме одной иллюстрации под CC BY.
+Откройте `src/data/portfolio.ts` и отредактируйте массив `PROJECTS`. У проекта есть поля:
 
-- `telegram-bots.jpg` — «Telegram app icon on smartphone screen (perspective render)», автор Yuri Samoilov, лицензия [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), источник: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Telegram_app_icon_on_smartphone_screen_(perspective_render)_(49896396508).jpg). Изменения: кадрирование и пережатие.
-- `ai-skills.jpg` — «Lines of code» / «Code on computer monitor» (Unsplash), CC0, Wikimedia Commons.
-- `control-models.jpg` — «Industrial Manipulator», CC0, Wikimedia Commons.
-- `crm-analytics.jpg` — «Analytics 2016-02-26 at 10.19.24 AM», CC0, Wikimedia Commons.
-- `data-analysis.jpg` — «Neural network — Midjourney and Grok», Public Domain, Wikimedia Commons.
-- `tecno-server.jpg` — «Smartphone display screen», CC0, Wikimedia Commons.
-- `windows-utils.jpg` — «Gadgets on a desk» (Unsplash), CC0, Wikimedia Commons.
-- Остальные обложки — скриншоты и материалы собственных проектов автора.
+- `id`, `title`, `subtitle`, `category`, `categoryLabel`, `year`;
+- `tags`, `cover`, `gallery`, `link`;
+- `featured`, `description`, `details`, `highlights`.
+
+Обложку положите в `public/assets/projects/` и укажите путь вида `/assets/projects/имя.jpg`.
+
+## Контакты
+
+- Telegram: `@Uran523523`
+- Email: `psihologgg@mail.ru`
+- Телефон: `+7 (996) 443-75-52`
+- GitHub: `https://github.com/523uran523`
+- HH: `https://hh.ru/resume/ddf5a90dff096b59e70039ed1f5448564d4c44`
